@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_oled">#0B0D10</color>
+    <color name="surface_card">#151921</color>
+    <color name="surface_border">#232A36</color>
+    <color name="text_primary">#F2F5F9</color>
+    <color name="text_muted">#9BA6B8</color>
+    <color name="accent_green">#22C55E</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="accent_blue">#3B82F6</color>
+    <color name="btn_neutral">#252D3B</color>
+</resources>

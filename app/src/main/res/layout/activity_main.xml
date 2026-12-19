@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_oled"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <!-- Left Column: Header, Live Preview, Status, Primary Controls -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1.1"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp">
+
+            <View
+                android:id="@+id/statusDot"
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/dot_idle" />
+
+            <TextView
+                android:id="@+id/tvState"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Stopped"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnBatteryOpt"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:background="@drawable/btn_secondary"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="Whitelist Battery"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Preview (do NOT put android:background directly on SurfaceView or it paints black over video) -->
+        <FrameLayout
+            android:id="@+id/previewContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#000000">
+
+            <SurfaceView
+                android:id="@+id/previewView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
+
+        <!-- Live Status Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/tvMetrics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Clip: 0.0 / 500 MB  •  Videos: 0 / 3  •  Photos: 0"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvStabilization"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Stabilization: Idle"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvBattery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Battery: --"
+                android:textColor="@color/text_muted"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvStoragePath"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Storage: -"
+                android:textColor="@color/text_muted"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Primary Controls -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnStartStop"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1.5"
+                android:background="@drawable/btn_primary"
+                android:text="START RECORDING"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnSnap"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="0.7"
+                android:background="@drawable/btn_secondary"
+                android:text="Snap"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnTogglePreview"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="0.9"
+                android:background="@drawable/btn_secondary"
+                android:text="Hide Preview"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Right Column: Scrollable Dashcam Settings -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="0.9"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dashcam Settings"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView style="@style/SectionLabel" android:text="Camera Lens (auto-switches if busy/error)" />
+            <Spinner android:id="@+id/spLens" style="@style/DarkSpinner" />
+
+            <TextView style="@style/SectionLabel" android:text="Video Resolution (auto-falls back if needed)" />
+            <Spinner android:id="@+id/spResolution" style="@style/DarkSpinner" />
+
+            <TextView style="@style/SectionLabel" android:text="Mount Orientation" />
+            <Spinner android:id="@+id/spOrientation" style="@style/DarkSpinner" />
+
+            <TextView style="@style/SectionLabel" android:text="Rotating Video Segment Size" />
+            <Spinner android:id="@+id/spClipSize" style="@style/DarkSpinner" />
+
+            <TextView style="@style/SectionLabel" android:text="Max Rotating Video Clips" />
+            <Spinner android:id="@+id/spClipCount" style="@style/DarkSpinner" />
+
+            <TextView style="@style/SectionLabel" android:text="Periodic JPEG Capture Interval (max 100 kept)" />
+            <Spinner android:id="@+id/spPhotoInterval" style="@style/DarkSpinner" />
+
+            <CheckBox
+                android:id="@+id/cbAudio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Record audio (AAC)"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbStabilization"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enable Camera2 stabilization (OIS tag on Cam 0)"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbSamsungEis"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Try Samsung vendor SW EIS (experimental)"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbAutoBoot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Auto-start recording on phone boot"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbAutoPower"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Auto-start when charger connects"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbStopPower"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Stop recording when charger disconnects"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnApplySettings"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_secondary"
+                android:text="Save &amp; Apply Settings"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

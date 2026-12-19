@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">M30s Dashcam</string>
+    <string name="notif_channel_name">Dashcam Recording</string>
+    <string name="notif_channel_desc">Shows active dashcam recording status and controls</string>
+</resources>
